@@ -1,4 +1,4 @@
-package com.example.xiaomi_mini_budget
+package com.example.xiaomi15_mini_budget
 
 import android.app.WallpaperManager
 import android.graphics.Bitmap
