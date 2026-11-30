@@ -21,15 +21,15 @@ jobs:
       - run: flutter create --org com.example --project-name xiaomi15_mini_budget --platforms android .
       - run: flutter pub add intl
       - run: mkdir -p lib && if [ -f main.dart ]; then mv -f main.dart lib/main.dart; fi
-      - name: Inject Clean Single MainActivity into Flutter Android Project
+      - name: Inject MainActivity into Exact Package Path
         run: |
           SRC_KT=""
           if [ -f MainActivity.kt ]; then SRC_KT="MainActivity.kt"; fi
           if [ -f custom_android/MainActivity.kt ]; then SRC_KT="custom_android/MainActivity.kt"; fi
           if [ -n "$SRC_KT" ]; then
-            rm -rf android/app/src/main/kotlin/*
-            mkdir -p android/app/src/main/kotlin/com/example/xiaomi_mini_budget
-            cp -f "$SRC_KT" android/app/src/main/kotlin/com/example/xiaomi_mini_budget/MainActivity.kt
+            sed -i 's/package com\.example\.xiaomi_mini_budget/package com.example.xiaomi15_mini_budget/g' "$SRC_KT"
+            mkdir -p android/app/src/main/kotlin/com/example/xiaomi15_mini_budget
+            cp -f "$SRC_KT" android/app/src/main/kotlin/com/example/xiaomi15_mini_budget/MainActivity.kt
           fi
           SRC_XML=""
           if [ -f AndroidManifest.xml ]; then SRC_XML="AndroidManifest.xml"; fi
