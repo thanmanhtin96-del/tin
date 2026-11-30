@@ -1,0 +1,20 @@
+name: xiaomi15_mini_budget
+description: App quan ly chi tieu ca nhan hien khung mini 4x3cm len man hinh khoa Xiaomi 15 giu nguyen hinh nen, hien du 5 muc tren khung nho.
+publish_to: 'none'
+version: 1.2.0+3
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
